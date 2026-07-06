@@ -15,3 +15,9 @@ same_chars(S1, S2) :-
   atom_chars(S2, C2),
   sort(C2, C2s),
   lists_same(C1s, C2s).
+
+% Determine if all members of a list are different, i.e., no duplicates
+all_different([]).
+all_different([H | T]) :-
+    \+ member(H, T),
+    all_different(T).
